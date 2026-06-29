@@ -175,12 +175,11 @@ Every factual claim must have:
 ### Question Pages (17 pages)
 - [x] `/otazky/byly-schuze-legitimni` - NEEDS REFACTORING
 - [x] `/otazky/co-dnes-vime-s-jistotou` - NEEDS REFACTORING
-- [x] `/otazky/co-zustava-nejasne` - NEEDS REFACTORING
+// - [x] `/otazky/co-zustava-nejasne` - NEEDS REFACTORING
 - [x] `/otazky/jaka-byla-role-mesta` - NEEDS REFACTORING
 - [x] `/otazky/jednal-predseda-v-souladu-se-zakonem` - NEEDS REFACTORING
 - [x] `/otazky/jsou-rozhodnuti-platna` - NEEDS REFACTORING
 - [x] `/otazky/kdo-je-clenem-spolku` - NEEDS REFACTORING
-- [x] `/otazky/kdo-koho-poskodil` - NEEDS REFACTORING
 - [x] `/otazky/kdo-mel-pravo-rozhodovat` - NEEDS REFACTORING
 - [x] `/otazky/kdo-mel-vest-clenskou-evidenci` - NEEDS REFACTORING
 - [x] `/otazky/kdo-nakladal-s-prispevky` - NEEDS REFACTORING
