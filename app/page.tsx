@@ -6,14 +6,14 @@ export default function Home() {
   const { header } = manusContent;
 
   const sections = [
-    { href: "/dukazni-spis", label: "Důkazní spis", desc: "Přehled kauzy a identifikace poškozeného subjektu" },
-    { href: "/aktéri", label: "Aktéři", desc: "Osoby a subjekty zapojené do kauzy" },
-    { href: "/trestne-ciny", label: "Trestné činy", desc: "Právní kvalifikace podle trestního zákoníku" },
-    { href: "/dukazy", label: "Důkazy", desc: "Přehled důkazních materiálů" },
-    { href: "/zanalyza", label: "Analýza", desc: "Právní a kontextová analýza" },
-    { href: "/zavěry", label: "Závěry", desc: "Závěry a požadavky" },
-    { href: "/prilohy", label: "Přílohy", desc: "Dokumenty a přílohy" },
-    { href: "/historie-zmen", label: "Historie změn", desc: "Historie verzí tohoto spisu" },
+    { href: "/dukazni-spis", label: "Důkazní spis", desc: "Přehled kauzy a identifikace poškozeného subjektu", count: "10+" },
+    { href: "/aktéri", label: "Aktéři", desc: "Osoby a subjekty zapojené do kauzy", count: "12" },
+    { href: "/trestne-ciny", label: "Trestné činy", desc: "Právní kvalifikace podle trestního zákoníku", count: "7" },
+    { href: "/dukazy", label: "Důkazy", desc: "Přehled důkazních materiálů", count: "10" },
+    { href: "/zanalyza", label: "Analýza", desc: "Právní a kontextová analýza", count: "6" },
+    { href: "/zavěry", label: "Závěry", desc: "Závěry a požadavky", count: "2" },
+    { href: "/prilohy", label: "Přílohy", desc: "Dokumenty a přílohy", count: "20+" },
+    { href: "/historie-zmen", label: "Historie změn", desc: "Historie verzí tohoto spisu", count: "3" },
   ];
 
   return (
@@ -23,11 +23,33 @@ export default function Home() {
         label="Veřejný důkazní spis"
       />
 
-      <div className="font-mono text-sm text-neutral-600 space-y-1 mb-10">
-        <p>{header.ico}</p>
-        <p>{header.address}</p>
-        <p>{header.processed_date}</p>
-        <p>{header.author}</p>
+      <div className="bg-accent-slate-bg border border-gray-200 rounded p-4 md:p-6 mb-10">
+        <div className="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <p className="font-mono text-muted-foreground text-xs uppercase">Poškozený subjekt</p>
+            <p className="font-medium text-neutral-900">Tělovýchovná jednota Krupka z.s.</p>
+          </div>
+          <div>
+            <p className="font-mono text-muted-foreground text-xs uppercase">IČO</p>
+            <p className="font-mono text-neutral-900">46070516</p>
+          </div>
+          <div>
+            <p className="font-mono text-muted-foreground text-xs uppercase">Sídlo</p>
+            <p className="text-neutral-900">Husitská 191/8, 417 41 Krupka</p>
+          </div>
+          <div>
+            <p className="font-mono text-muted-foreground text-xs uppercase">Areál</p>
+            <p className="text-neutral-900">SKI areál Komáří vížka, Horní Krupka</p>
+          </div>
+          <div>
+            <p className="font-mono text-muted-foreground text-xs uppercase">Předseda</p>
+            <p className="text-neutral-900">Miroslav Brožek</p>
+          </div>
+          <div>
+            <p className="font-mono text-muted-foreground text-xs uppercase">Prokázaná škoda (bez T-Mobile)</p>
+            <p className="font-mono font-semibold text-accent-amber">2 045 635 Kč</p>
+          </div>
+        </div>
       </div>
 
       <section className="mb-12">
@@ -53,43 +75,29 @@ export default function Home() {
             <Link
               key={s.href}
               href={s.href}
-              className="block p-4 border border-gray-200 bg-white hover:border-accent-blue transition group"
+              className="flex items-start gap-4 p-4 border border-gray-200 bg-white hover:border-accent-blue hover:shadow-sm transition group"
             >
-              <h3 className="font-medium text-neutral-900 group-hover:text-accent-blue">{s.label}</h3>
-              <p className="text-sm text-neutral-500 mt-1">{s.desc}</p>
+              <span className="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-accent-blue-bg text-accent-blue font-mono font-semibold rounded">
+                {s.count}
+              </span>
+              <div>
+                <h3 className="font-medium text-neutral-900 group-hover:text-accent-blue">{s.label}</h3>
+                <p className="text-sm text-neutral-500 mt-1">{s.desc}</p>
+              </div>
             </Link>
           ))}
         </nav>
       </section>
 
-      <section className="border-t border-gray-200 pt-8">
-        <h2 className="text-xl font-semibold text-neutral-900 mb-4">Klíčová metadata</h2>
-        <dl className="grid md:grid-cols-2 gap-4 text-sm">
-          <div className="border border-gray-200 p-3">
-            <dt className="font-mono text-neutral-500 text-xs uppercase">Poškozený subjekt</dt>
-            <dd className="mt-1 text-neutral-900">Tělovýchovná jednota Krupka z.s.</dd>
-          </div>
-          <div className="border border-gray-200 p-3">
-            <dt className="font-mono text-neutral-500 text-xs uppercase">IČO</dt>
-            <dd className="mt-1 font-mono text-neutral-900">46070516</dd>
-          </div>
-          <div className="border border-gray-200 p-3">
-            <dt className="font-mono text-neutral-500 text-xs uppercase">Sídlo</dt>
-            <dd className="mt-1 text-neutral-900">Husitská 191/8, 417 41 Krupka</dd>
-          </div>
-          <div className="border border-gray-200 p-3">
-            <dt className="font-mono text-neutral-500 text-xs uppercase">Areál</dt>
-            <dd className="mt-1 text-neutral-900">SKI areál Komáří vížka, Horní Krupka</dd>
-          </div>
-          <div className="border border-gray-200 p-3">
-            <dt className="font-mono text-neutral-500 text-xs uppercase">Předseda</dt>
-            <dd className="mt-1 text-neutral-900">Miroslav Brožek</dd>
-          </div>
-          <div className="border border-gray-200 p-3">
-            <dt className="font-mono text-neutral-500 text-xs uppercase">Prokázaná škoda (bez T-Mobile)</dt>
-            <dd className="mt-1 font-mono text-neutral-900">2 045 635 Kč</dd>
-          </div>
-        </dl>
+      <section className="border-t-2 border-neutral-200 pt-8">
+        <h2 className="text-xl font-semibold text-neutral-900 mb-4">Právní upozornění</h2>
+        <div className="bg-accent-red-bg border-l-4 border-accent-red p-4 rounded-r">
+          <p className="text-sm text-neutral-700 leading-relaxed">
+            Tento web prezentuje právní pozici spolku Tělovýchovná jednota Krupka z.s.
+            Uvedené informace nejsou pravomocným soudním rozhodnutím. Všechny zúčastněné osoby mají právo
+            na odlišný právní názor. Platí presumpce neviny.
+          </p>
+        </div>
       </section>
     </div>
   );

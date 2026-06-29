@@ -5,9 +5,19 @@
 :root {
   --background: #ffffff;
   --foreground: #1f2937;
-  --muted: #fafafa;
-  --muted-foreground: #6b7280;
-  --border: #e5e7eb;
+  --muted: #f8f9fa;
+  --muted-foreground: #5f6b7a;
+  --border: #d1d5db;
+  --accent-blue: #1e40af;
+  --accent-blue-bg: #eff6ff;
+  --accent-red: #991b1b;
+  --accent-red-bg: #fef2f2;
+  --accent-amber: #92400e;
+  --accent-amber-bg: #fffbeb;
+  --accent-green: #065f46;
+  --accent-green-bg: #f0fdf4;
+  --accent-slate: #334155;
+  --accent-slate-bg: #f1f5f9;
 }
 
 @layer base {
