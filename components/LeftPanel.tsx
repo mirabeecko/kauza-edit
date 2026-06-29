@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
-import { useState } from 'react';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 interface LeftPanelProps {
   isOpen?: boolean;
@@ -9,53 +9,47 @@ interface LeftPanelProps {
 }
 
 export default function LeftPanel({ isOpen = false, onClose }: LeftPanelProps) {
-  const [activeSection, setActiveSection] = useState('temata');
+  const pathname = usePathname();
 
   const sections = [
-    { id: 'temata', label: 'Témata', icon: '📚', href: '/temata' },
-    { id: 'udalosti', label: 'Události', icon: '📅', href: '/udalosti' },
-    { id: 'akteri', label: 'Aktéři', icon: '👥', href: '/akteri' },
-    { id: 'otazky', label: 'Otázky', icon: '❓', href: '/otazky' },
-    { id: 'cisla', label: 'Čísla', icon: '💰', href: '/cisla' },
-    { id: 'pointy', label: 'Pointy', icon: '💡', href: '/pointy' },
+    { id: "dukazni-spis", label: "Důkazní spis", href: "/dukazni-spis" },
+    { id: "aktéri", label: "Aktéři", href: "/aktéri" },
+    { id: "trestne-ciny", label: "Trestné činy", href: "/trestne-ciny" },
+    { id: "dukazy", label: "Důkazy", href: "/dukazy" },
+    { id: "zanalyza", label: "Analýza", href: "/zanalyza" },
+    { id: "zavěry", label: "Závěry", href: "/zavěry" },
+    { id: "prilohy", label: "Přílohy", href: "/prilohy" },
+    { id: "historie-zmen", label: "Historie změn", href: "/historie-zmen" },
   ];
-
-  const handleLinkClick = () => {
-    if (onClose) {
-      onClose();
-    }
-  };
 
   return (
     <>
-      {/* Backdrop pro mobil */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          className="fixed inset-0 bg-black/30 z-40 lg:hidden"
           onClick={onClose}
+          aria-hidden="true"
         />
       )}
 
-      {/* Levý panel */}
       <aside
         className={`
           fixed lg:static inset-y-0 left-0 z-50
-          w-64 bg-slate-50 border-r border-slate-200 h-full overflow-y-auto
-          transform transition-transform duration-300 ease-in-out
+          w-64 bg-neutral-50 border-r border-gray-200 h-full overflow-y-auto
+          transform transition-transform duration-200 ease-in-out
           lg:transform-none
-          ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+          ${isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
         `}
       >
         <div className="p-4">
-          {/* Close button pro mobil */}
           <div className="lg:hidden flex justify-between items-center mb-4">
-            <h3 className="text-sm font-semibold text-slate-600 uppercase">
+            <h3 className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
               Navigace
             </h3>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-slate-200 rounded transition"
-              aria-label="Close menu"
+              className="p-2 hover:bg-gray-100 transition"
+              aria-label="Zavřít menu"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -63,78 +57,32 @@ export default function LeftPanel({ isOpen = false, onClose }: LeftPanelProps) {
             </button>
           </div>
 
-          <h3 className="hidden lg:block text-sm font-semibold text-slate-600 uppercase mb-4">
-            Navigace
+          <h3 className="hidden lg:block text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-4">
+            Sekce spisu
           </h3>
 
           <nav className="space-y-1">
-            {sections.map((section) => (
-              <Link
-                key={section.id}
-                href={section.href}
-                onClick={() => {
-                  setActiveSection(section.id);
-                  handleLinkClick();
-                }}
-                className={`
-                  flex items-center space-x-3 px-3 py-2 rounded-lg transition
-                  ${activeSection === section.id
-                    ? 'bg-blue-100 text-blue-900 font-medium'
-                    : 'text-slate-700 hover:bg-slate-100'
-                  }
-                `}
-              >
-                <span className="text-lg">{section.icon}</span>
-                <span>{section.label}</span>
-              </Link>
-            ))}
+            {sections.map((section) => {
+              const active =
+                pathname === section.href || pathname.startsWith(`${section.href}/`);
+              return (
+                <Link
+                  key={section.id}
+                  href={section.href}
+                  onClick={onClose}
+                  className={`
+                    block px-3 py-2 text-sm transition border-l-2
+                    ${active
+                      ? "border-accent-blue bg-white text-neutral-900 font-medium"
+                      : "border-transparent text-neutral-600 hover:text-neutral-900 hover:bg-gray-100"
+                    }
+                  `}
+                >
+                  {section.label}
+                </Link>
+              );
+            })}
           </nav>
-
-          <div className="mt-8">
-            <h3 className="text-sm font-semibold text-slate-600 uppercase mb-4">
-              Rychlý přístup
-            </h3>
-            <div className="space-y-2 text-sm">
-              <Link
-                href="/prehled"
-                className="block text-slate-600 hover:text-blue-600"
-                onClick={handleLinkClick}
-              >
-                → Rychlý přehled (5 min)
-              </Link>
-              <Link
-                href="/souvislosti"
-                className="block text-slate-600 hover:text-blue-600"
-                onClick={handleLinkClick}
-              >
-                → Souvislosti (15 min)
-              </Link>
-              <Link
-                href="/detailni-analyza"
-                className="block text-slate-600 hover:text-blue-600"
-                onClick={handleLinkClick}
-              >
-                → Detailní analýza
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-8">
-            <h3 className="text-sm font-semibold text-slate-600 uppercase mb-4">
-              Fáze kauzy
-            </h3>
-            <div className="space-y-2 text-sm">
-              <div className="px-3 py-2 bg-green-50 rounded text-green-800 border border-green-200">
-                📍 Fáze 1: Příprava (2021)
-              </div>
-              <div className="px-3 py-2 bg-orange-50 rounded text-orange-800 border border-orange-200">
-                📍 Fáze 2: Eskalace (2022-23)
-              </div>
-              <div className="px-3 py-2 bg-red-50 rounded text-red-800 border border-red-200">
-                📍 Fáze 3: Právní boj (2024)
-              </div>
-            </div>
-          </div>
         </div>
       </aside>
     </>
