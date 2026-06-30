@@ -10,37 +10,37 @@ export function PageHeader({
   label?: string;
 }) {
   return (
-    <header className="mb-8 border-b-2 border-neutral-200 pb-6">
-      <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">{label}</p>
-      <h1 className="text-2xl md:text-4xl font-semibold text-neutral-900 leading-tight">{title}</h1>
-      {subtitle && <p className="mt-3 text-neutral-600 leading-relaxed max-w-3xl">{subtitle}</p>}
+    <header className="mb-8 border-b-4 border-blue-200 pb-6">
+      <p className="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2">{label}</p>
+      <h1 className="text-2xl md:text-4xl font-black text-slate-900 leading-tight">{title}</h1>
+      {subtitle && <p className="mt-3 text-slate-600 leading-relaxed max-w-3xl font-medium">{subtitle}</p>}
     </header>
   );
 }
 
 export function DataTable({ headers, rows }: ContentTable) {
   return (
-    <div className="overflow-x-auto border border-gray-200 my-6 shadow-sm">
+    <div className="overflow-x-auto border-2 border-blue-200 my-6 shadow-lg rounded-xl">
       <table className="min-w-full text-sm">
-        <thead className="bg-accent-slate-bg border-b border-gray-200">
+        <thead className="bg-blue-600 text-white">
           <tr>
             {headers.map((header, i) => (
               <th
                 key={i}
-                className="text-left px-4 py-3 font-semibold text-neutral-900 whitespace-nowrap"
+                className="text-left px-4 py-3 font-bold whitespace-nowrap"
               >
                 {header}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody className="bg-white">
           {rows.map((row, i) => (
-            <tr key={i} className="border-b border-gray-100 last:border-0 hover:bg-neutral-50">
+            <tr key={i} className="border-b border-slate-100 last:border-0 hover:bg-blue-50">
               {row.map((cell, j) => (
                 <td
                   key={j}
-                  className="px-4 py-3 text-neutral-700 align-top whitespace-normal"
+                  className="px-4 py-3 text-slate-700 align-top whitespace-normal"
                 >
                   {cell}
                 </td>
@@ -60,7 +60,7 @@ function AmountBadge({ text }: { text: string }) {
   return (
     <>
       {parts[0]}
-      <span className="inline-block bg-accent-amber-bg text-accent-amber border border-amber-200 px-2 py-0.5 rounded font-mono font-medium text-sm">
+      <span className="inline-block bg-amber-100 text-amber-800 border-2 border-amber-300 px-2 py-0.5 rounded-lg font-bold text-sm">
         {match[0]}
       </span>
       {parts[1]}
@@ -83,7 +83,7 @@ function ParagraphBadge({ text }: { text: string }) {
             newResult.push(
               <span
                 key={`${match}-${idx}`}
-                className="inline-block bg-accent-blue-bg text-accent-blue border border-blue-200 px-1.5 py-0.5 rounded font-mono font-medium text-sm"
+                className="inline-block bg-blue-100 text-blue-800 border border-blue-300 px-1.5 py-0.5 rounded font-bold text-sm"
               >
                 {match}
               </span>
@@ -104,19 +104,19 @@ function EvidenceHeading({ text }: { text: string }) {
   if (!match) return <>{text}</>;
   return (
     <span className="flex flex-wrap items-center gap-2">
-      <span className="inline-flex items-center px-2.5 py-1 rounded bg-accent-blue text-white font-mono text-sm font-semibold">
-        {match[1].trim()}
+      <span className="inline-flex items-center px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-sm shadow">
+        🔍 {match[1].trim()}
       </span>
-      {match[2] && <span className="text-neutral-900 font-semibold">{match[2].trim()}</span>}
+      {match[2] && <span className="text-slate-900 font-bold text-lg">{match[2].trim()}</span>}
     </span>
   );
 }
 
 function KeyPoint({ text }: { text: string }) {
   return (
-    <div className="my-4 p-4 bg-accent-slate-bg border-l-4 border-accent-slate rounded-r">
-      <p className="text-neutral-800 font-medium leading-relaxed">
-        <span className="text-accent-slate mr-2">●</span>
+    <div className="my-4 p-4 bg-green-50 border-l-4 border-green-500 rounded-r-lg shadow-sm">
+      <p className="text-slate-800 font-bold leading-relaxed">
+        <span className="text-green-600 mr-2 text-lg">✓</span>
         <AmountBadge text={text} />
       </p>
     </div>
@@ -125,9 +125,9 @@ function KeyPoint({ text }: { text: string }) {
 
 function DocumentReference({ text }: { text: string }) {
   return (
-    <div className="my-4 p-3 bg-accent-blue-bg border border-blue-200 rounded flex items-start gap-3">
-      <span className="font-mono text-xs font-semibold text-accent-blue mt-1">[DOK]</span>
-      <p className="text-neutral-700 leading-relaxed text-sm">
+    <div className="my-4 p-4 bg-blue-50 border-2 border-blue-200 rounded-lg flex items-start gap-3 shadow-sm">
+      <span className="font-bold text-xs text-blue-700 mt-1">📄 DOK</span>
+      <p className="text-slate-700 leading-relaxed text-sm font-medium">
         <ParagraphBadge text={text} />
       </p>
     </div>
@@ -135,21 +135,18 @@ function DocumentReference({ text }: { text: string }) {
 }
 
 function renderParagraph(item: string, i: number) {
-  // Evidence headings
   if (/^Důkaz č\.\s*\d+/.test(item)) {
     return (
-      <p key={i} className="text-lg font-semibold text-neutral-900 my-5">
+      <p key={i} className="text-lg font-bold text-slate-900 my-5">
         <EvidenceHeading text={item} />
       </p>
     );
   }
 
-  // Document references
   if (/^(Screenshot|PDF|Otevřít|Dopis|Zápis|Usnesení|E-mail|Volební program|Dohoda)/i.test(item)) {
     return <DocumentReference key={i} text={item} />;
   }
 
-  // Key points: short statements without period that contain strong factual claims
   if (
     item.length < 120 &&
     !item.endsWith(".") &&
@@ -160,9 +157,8 @@ function renderParagraph(item: string, i: number) {
     return <KeyPoint key={i} text={item} />;
   }
 
-  // Default paragraph with highlighted amounts and paragraphs
   return (
-    <p key={i} className="text-neutral-700 leading-relaxed my-3">
+    <p key={i} className="text-slate-700 leading-relaxed my-3">
       <ParagraphBadge text={item} />
     </p>
   );
@@ -177,10 +173,10 @@ function renderContent(items: string[]) {
     elements.push(
       <ul
         key={`list-${elements.length}`}
-        className="list-disc pl-5 space-y-2 my-4 text-neutral-700 bg-white border border-gray-100 rounded p-4"
+        className="list-disc pl-5 space-y-2 my-4 text-slate-700 bg-white border-2 border-slate-200 rounded-xl p-4 shadow-sm"
       >
         {currentList.map((item, i) => (
-          <li key={i}>
+          <li key={i} className="font-medium">
             <ParagraphBadge text={item.replace(/^[-*•]\s+/, "")} />
           </li>
         ))}
@@ -213,9 +209,9 @@ export function ContentSection({
   const nextLevel = level < 4 ? ((level + 1) as 2 | 3 | 4) : 4;
 
   const headingClasses = {
-    h2: "text-xl md:text-2xl font-semibold text-neutral-900 mt-12 mb-4 pb-2 border-b border-gray-200",
-    h3: "text-lg md:text-xl font-semibold text-neutral-900 mt-8 mb-3 flex items-center gap-2",
-    h4: "text-base md:text-lg font-semibold text-neutral-900 mt-6 mb-2",
+    h2: "text-xl md:text-2xl font-black text-blue-900 mt-12 mb-4 pb-2 border-b-2 border-blue-200",
+    h3: "text-lg md:text-xl font-bold text-slate-900 mt-8 mb-3 flex items-center gap-2",
+    h4: "text-base md:text-lg font-bold text-slate-800 mt-6 mb-2",
   };
 
   return (
@@ -226,7 +222,7 @@ export function ContentSection({
         </HeadingTag>
       )}
       {section.subheading && (
-        <p className="text-neutral-600 mb-4 leading-relaxed italic">{section.subheading}</p>
+        <p className="text-slate-600 mb-4 leading-relaxed italic font-medium">{section.subheading}</p>
       )}
       {section.content && renderContent(section.content)}
       {section.table && <DataTable {...section.table} />}
